@@ -10,75 +10,56 @@ Set Padding 20
 Set TypingSpeed 60ms
 Set Framerate 60
 
-# Silent setup: skip .bashrc, source dj.sh first so it sets its own DJLIST,
-# then override with a throwaway temp file so real bookmarks are invisible
+# Silent setup: skip .bashrc, use a throwaway HOME (so real bookmarks stay
+# invisible) with a few project folders, source dj.sh, then start in ~/code
 Hide
-Type "shopt -s expand_aliases && source ./dj.sh && DJLIST=$(mktemp) && mkdir -p /tmp/dj-demo/projects /tmp/dj-demo/webapp /tmp/dj-demo/logs && PS1='$ ' && clear"
+Type "shopt -s expand_aliases && rm -rf /tmp/dj-demo && export HOME=/tmp/dj-demo && mkdir -p $HOME/code/web $HOME/code/api $HOME/code/docs && source ./dj.sh && mkdir -p $DJPATH && touch $DJLIST && cd $HOME/code && PS1='\[\e[1;35m\]\w\[\e[0m\] \$ ' && clear"
 Enter
 Sleep 800ms
 Show
 
-Sleep 600ms
+Sleep 400ms
 
-# --- Bookmark from current directory ---
-Type "cd /tmp/dj-demo/projects"
-Enter
-Sleep 700ms
-Type "j -a proj"
-Enter
-Sleep 1.2s
-
-# --- Bookmark with an explicit path (from anywhere) ---
-Type "j -a web /tmp/dj-demo/webapp"
-Enter
-Sleep 1.4s
-
-Type "j -a logs /tmp/dj-demo/logs"
-Enter
-Sleep 1.4s
-
-# --- Go home, then list all bookmarks ---
-Type "cd ~"
-Enter
-Sleep 700ms
-Type "j"
-Enter
-Sleep 2.5s
-
-# --- Jump between directories ---
-Type "j proj"
+# --- Bookmark each folder from inside it ---
+Type "cd web"
 Enter
 Sleep 400ms
-Type "pwd"
+Type "j -a web"
 Enter
-Sleep 1.5s
+Sleep 900ms
 
-Type "j logs"
+Type "cd ../api"
 Enter
 Sleep 400ms
-Type "pwd"
+Type "j -a api"
+Enter
+Sleep 900ms
+
+Type "cd ../docs"
+Enter
+Sleep 400ms
+Type "j -a docs"
+Enter
+Sleep 900ms
+
+# --- Go home and list bookmarks ---
+Type "cd"
+Enter
+Sleep 400ms
+Type "j"
+Enter
+Sleep 1.6s
+
+# --- Jump around ---
+Type "j web"
+Enter
+Sleep 900ms
+Type "j api"
+Enter
+Sleep 900ms
+Type "j docs"
+Enter
+Sleep 900ms
+Type "j web"
 Enter
 Sleep 1.5s
-
-# --- Get the raw path for use in other commands ---
-Type "j -g proj"
-Enter
-Sleep 1.8s
-
-# --- Rename an alias ---
-Type "j -r web frontend"
-Enter
-Sleep 1s
-
-# --- Show updated list ---
-Type "j"
-Enter
-Sleep 2.5s
-
-# --- Delete an alias ---
-Type "j -d logs"
-Enter
-Sleep 800ms
-Type "j"
-Enter
-Sleep 2.5s
